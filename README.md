@@ -1,8 +1,17 @@
 # Residential Energy Fleet Diagnostics
 
-The platform generates synthetic telemetry for 100 fictional residential battery devices and checks it for potential thermal derating. From the project folder, run these commands with the existing Python 3.13.7 virtual environment.
+This project generates synthetic telemetry for 100 fictional residential
+battery devices and detects sustained inverter underdelivery.
+
+[Read the thermal derating case study](docs/thermal-derating-case-study.md)
+
+## Run the project
+
+Open a terminal in the project folder. Use Python 3.13.7 to run these
+commands, one line at a time:
 
 ```sh
+python3 -m venv .venv
 ./.venv/bin/python -m pip install -r requirements.txt
 ./.venv/bin/python generate_telemetry.py
 ./.venv/bin/python generate_telemetry.py --thermal-derating
@@ -10,6 +19,10 @@ The platform generates synthetic telemetry for 100 fictional residential battery
 ./.venv/bin/python detect_thermal_derating.py data/thermal_derating_telemetry.csv
 ./.venv/bin/python -m pytest -q
 ```
+
+The healthy dataset should produce **0 incidents**. The fault dataset
+should produce **1 incident** for `device-001`, with an estimated
+**1.50 kWh** energy shortfall.
 
 The generator writes `data/synthetic_telemetry.csv` with 4,800 data rows. Each device has one row per hour from January 1, 2026 at 00:00 UTC through January 2 at 23:00 UTC. The device ID and timestamp together identify a row. A device appears in many hours, and an hour contains readings from many devices.
 
