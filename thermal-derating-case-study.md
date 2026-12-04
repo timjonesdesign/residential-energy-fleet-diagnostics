@@ -36,4 +36,28 @@ battery an unlikely explanation. The readings support a thermal
 derating hypothesis. On a real device, I would check for a thermal-limit
 status or protection event coinciding with the power drop.
 
+## Firmware comparison
+
+I counted each device once per scenario. Eligibility required at least
+three consecutive hourly readings with commands of 0.5 kW or more.
+Percent flagged uses eligible devices as the denominator.
+
+### Healthy baseline
+
+| Firmware | Eligible devices | Unique flagged devices | Percent flagged |
+|---|---:|---:|---:|
+| sim-1.0 | 50 | 0 | 0.00% |
+| sim-1.1 | 50 | 0 | 0.00% |
+
+### Injected-fault scenario
+
+| Firmware | Eligible devices | Unique flagged devices | Percent flagged |
+|---|---:|---:|---:|
+| sim-1.0 | 50 | 1 | 2.00% |
+| sim-1.1 | 50 | 0 | 0.00% |
+
+The scenario deliberately injected the fault into one `sim-1.0` device,
+`device-001`. These counts exercise the comparison workflow and cannot
+establish a firmware reliability difference.
+
 [Reproduce the analysis](../README.md)
