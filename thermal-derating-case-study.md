@@ -46,18 +46,23 @@ Percent flagged uses eligible devices as the denominator.
 
 | Firmware | Eligible devices | Unique flagged devices | Percent flagged |
 |---|---:|---:|---:|
-| sim-1.0 | 50 | 0 | 0.00% |
-| sim-1.1 | 50 | 0 | 0.00% |
+| `sim-1.0` | 50 | 0 | 0.00% |
+| `sim-1.1` | 50 | 0 | 0.00% |
 
 ### Injected-fault scenario
 
 | Firmware | Eligible devices | Unique flagged devices | Percent flagged |
 |---|---:|---:|---:|
-| sim-1.0 | 50 | 1 | 2.00% |
-| sim-1.1 | 50 | 0 | 0.00% |
+| `sim-1.0` | 50 | 1 | 2.00% |
+| `sim-1.1` | 50 | 0 | 0.00% |
 
-The scenario deliberately injected the fault into one `sim-1.0` device,
-`device-001`. These counts exercise the comparison workflow and cannot
-establish a firmware reliability difference.
+A device was eligible if it had at least three consecutive hourly readings
+with discharge commands of at least 0.5 kW. Percent flagged is the number
+of unique flagged devices divided by the number of eligible devices, shown
+as N/A when no devices are eligible.
+
+The single flag came from a fault deliberately injected into one `sim-1.0`
+device. The 2.00% result shows that the comparison workflow picked up the
+injected fault and cannot establish a firmware reliability difference.
 
 [Reproduce the analysis](../README.md)
